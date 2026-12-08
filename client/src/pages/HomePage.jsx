@@ -18,12 +18,14 @@ export function HomePage() {
   const [genres, setGenres] = useState([]);
   const [genreMovies, setGenreMovies] = useState({});
   const [history, setHistory] = useState([]);
+  const [apiUnavailable, setApiUnavailable] = useState(false);
 
   useEffect(() => {
     let active = true;
     async function loadHome() {
       try {
         setLoading(true);
+        setApiUnavailable(false);
         const [featRes, trendRes, recRes, recentRes, genresRes] = await Promise.all([
           movieService.getFeatured(),
           movieService.getTrending(12),
@@ -33,14 +35,14 @@ export function HomePage() {
         ]);
 
         if (!active) return;
-        setFeatured(featRes);
-        setTrending(trendRes);
-        setRecommended(recRes);
+        setFeatured(featRes || []);
+        setTrending(trendRes || []);
+        setRecommended(recRes || []);
         setRecentMovies(recentRes.data?.movies || []);
-        setGenres(genresRes);
+        setGenres(genresRes || []);
 
         // Fetch top 3 genres for genre carousels
-        const topGenres = genresRes.slice(0, 3);
+        const topGenres = (genresRes || []).slice(0, 3);
         const genrePairs = await Promise.all(
           topGenres.map(async (g) => [g, await movieService.getByGenre(g, 10)])
         );
@@ -48,6 +50,7 @@ export function HomePage() {
         setGenreMovies(Object.fromEntries(genrePairs));
       } catch (err) {
         console.error('Failed to load home catalog:', err);
+        if (active) setApiUnavailable(true);
       } finally {
         if (active) setLoading(false);
       }
@@ -104,6 +107,23 @@ export function HomePage() {
       transition={{ duration: 0.35 }}
       className="pb-10"
     >
+      {apiUnavailable && (
+        <div className="max-w-4xl mx-auto px-4 pt-10">
+          <div className="rounded-3xl glass-panel border border-amber-500/30 p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-amber-300 font-['Space_Grotesk']">
+              Backend API Not Connected Yet
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              The CineVerse frontend is live, but the Node.js backend API is not reachable yet.
+              Deploy <code className="px-1.5 py-0.5 rounded bg-white/10">server/</code> on Render
+              with your MongoDB Atlas <code className="px-1.5 py-0.5 rounded bg-white/10">MONGODB_URI</code>,
+              then set <code className="px-1.5 py-0.5 rounded bg-white/10">VITE_API_URL</code> and{' '}
+              <code className="px-1.5 py-0.5 rounded bg-white/10">VITE_SOCKET_URL</code> in Vercel.
+            </p>
+          </div>
+        </div>
+      )}
+
       <HeroBanner movies={featured} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 mt-8">
