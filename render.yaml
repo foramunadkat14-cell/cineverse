@@ -2,6 +2,7 @@ services:
   - type: web
     name: cineverse-api
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm install
     startCommand: npm start
@@ -20,14 +21,6 @@ services:
       - key: COOKIE_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false
+        value: https://cineverse-streaming-xi.vercel.app
       - key: STORAGE_DRIVER
         value: local
-      - key: STORAGE_ENDPOINT
-        sync: false
-      - key: STORAGE_BUCKET
-        sync: false
-      - key: STORAGE_ACCESS_KEY
-        sync: false
-      - key: STORAGE_SECRET_KEY
-        sync: false
