@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08090D"/>
+      <stop offset="50%" stop-color="#042F2E" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.88"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#2DD4BF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#08090D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08090D" stop-opacity="0.1"/>
+      <stop offset="65%" stop-color="#08090D" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#08090D" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="#08090D"/>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <circle cx="300" cy="310" r="240" fill="url(#glow)"/>
+  <circle cx="300" cy="310" r="145" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="300" cy="310" r="95" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="8 8" stroke-width="1.5"/>
+  <rect width="600" height="900" fill="url(#fade)"/>
+  <rect x="36" y="36" width="176" height="32" rx="16" fill="#08090D" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.2"/>
+  <text x="124" y="57" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">CINEVERSE DEMO</text>
+  <text x="44" y="700" fill="#2DD4BF" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2.2">ADVENTURE • ACTION • undefined</text>
+  <text x="44" y="758" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">Atlas of Tides</text>
+  <text x="44" y="802" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">Oceanic Adventure Documentary</text>
+  <rect x="44" y="832" width="120" height="4" rx="2" fill="#2DD4BF"/>
+</svg>

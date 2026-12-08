@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Generated runtime uploads (keep demo media tracked or seedable)
+server/uploads/custom/*
+!server/uploads/custom/.gitkeep
+server/media/generated/*
+!server/media/generated/.gitkeep
+server/media/samples/*.mp4
+server/media/hls/
+server/media/live/

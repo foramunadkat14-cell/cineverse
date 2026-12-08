@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cine-bg: #08090D;
+  --color-cine-surface: #11141D;
+  --color-cine-card: #161A26;
+  --color-cine-border: rgba(255, 255, 255, 0.08);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #08090d;
+    color: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #08090d;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+}
+
+.glass-panel {
+  background: rgba(17, 20, 29, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cine-gradient-text {
+  background: linear-gradient(135deg, #c084fc 0%, #60a5fa 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cine-gradient-bg {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+}
+
+.cine-glow {
+  box-shadow: 0 0 36px -8px rgba(124, 58, 237, 0.45), 0 0 24px -10px rgba(56, 189, 248, 0.35);
+}
+
+/* Custom subtle scrollbars for carousels and chat */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+::-webkit-scrollbar-thumb {
+  background: #232838;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4259;
+}
