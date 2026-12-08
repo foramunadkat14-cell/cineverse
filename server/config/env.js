@@ -9,8 +9,10 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const isProd = process.env.NODE_ENV === 'production';
 
-if (isProd && !process.env.JWT_SECRET) {
-  throw new Error('JWT_SECRET must be defined in production environment');
+export function assertProductionSecrets() {
+  if (isProd && !process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET must be defined in production environment');
+  }
 }
 
 export const env = {

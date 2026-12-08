@@ -334,7 +334,7 @@ CineVerse Demo Stream — Original Synthetic Showcase.
     },
     {
       filename: 'sample-crimson.mp4',
-      filter: 'mandelbrot=size=1280x720:rate=24',
+      filter: 'testsrc=size=1280x720:rate=24',
       freq: 196,
     },
   ];
@@ -358,6 +358,8 @@ CineVerse Demo Stream — Original Synthetic Showcase.
         'libx264',
         '-preset',
         'ultrafast',
+        '-crf',
+        '28',
         '-pix_fmt',
         'yuv420p',
         '-c:a',

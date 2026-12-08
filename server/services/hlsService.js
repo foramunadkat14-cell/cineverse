@@ -10,9 +10,15 @@ import { resolveSafeMediaPath, uploadObject, isS3Enabled } from './storageServic
 const activeLiveIngests = new Map();
 
 export function getFFmpegBinary() {
-  if (env.ffmpegPath) return env.ffmpegPath;
-  if (ffmpegStatic) return ffmpegStatic;
-  return 'ffmpeg';
+  const bin = env.ffmpegPath || ffmpegStatic || 'ffmpeg';
+  if (bin !== 'ffmpeg' && fs.existsSync(bin) && process.platform !== 'win32') {
+    try {
+      fs.chmodSync(bin, 0o755);
+    } catch {
+      // ignore chmod errors
+    }
+  }
+  return bin;
 }
 
 function runFFmpeg(args) {

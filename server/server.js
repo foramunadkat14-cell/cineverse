@@ -1,5 +1,5 @@
 import http from 'http';
-import { env } from './config/env.js';
+import { assertProductionSecrets, env } from './config/env.js';
 import { connectDB, disconnectDB, isUsingMemoryDB } from './config/db.js';
 import { createApp } from './app.js';
 import { initWatchPartySocket } from './sockets/watchPartySocket.js';
@@ -9,20 +9,27 @@ import {
 } from './services/seedService.js';
 
 async function bootstrap() {
+  assertProductionSecrets();
   await connectDB();
-
-  // In local development or when AUTO_SEED=true on fresh production DB, ensure demo data exists
-  if (isUsingMemoryDB() || process.env.AUTO_SEED === 'true') {
-    await seedDatabaseIfEmpty();
-  }
-  await ensureSampleHlsStreams();
 
   const app = createApp();
   const httpServer = http.createServer(app);
   initWatchPartySocket(httpServer);
 
-  httpServer.listen(env.port, () => {
+  httpServer.listen(env.port, '0.0.0.0', () => {
     console.log(`[CineVerse API] Listening on port ${env.port} (${env.nodeEnv})`);
+
+    // Prepare demo catalog and HLS streams after port bind so cloud health checks pass immediately
+    (async () => {
+      try {
+        if (isUsingMemoryDB() || process.env.AUTO_SEED === 'true') {
+          await seedDatabaseIfEmpty();
+        }
+        await ensureSampleHlsStreams();
+      } catch (err) {
+        console.error('[CineVerse API] Background media/seed init warning:', err.message);
+      }
+    })();
   });
 
   const shutdown = async (signal) => {

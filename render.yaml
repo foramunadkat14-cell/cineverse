@@ -3,7 +3,7 @@ services:
     name: cineverse-api
     runtime: node
     rootDir: server
-    buildCommand: npm install && npm run generate-media
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
